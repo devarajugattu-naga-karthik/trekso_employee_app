@@ -1,13 +1,17 @@
+﻿import 'package:material_ui/material_ui.dart';
 
-import 'package:material_ui/material_ui.dart';
+import '../models/user_model.dart';
 
+import '../utils/app_routes.dart';
+import '../utils/logout_helper.dart';
 import '../widgets/custom_button.dart';
 import '../widgets/info_card.dart';
 import '../widgets/section_heading.dart';
-import 'profile_screen.dart';
 
-class HomeScreen extends StatelessWidget {
-  const HomeScreen({super.key});
+class EmployeeDashboard extends StatelessWidget {
+  const EmployeeDashboard({super.key, this.user});
+
+  final User? user;
 
   @override
   Widget build(BuildContext context) {
@@ -19,13 +23,13 @@ class HomeScreen extends StatelessWidget {
             icon: const Icon(Icons.person),
             tooltip: 'Profile',
             onPressed: () {
-              Navigator.push(
-                context,
-                MaterialPageRoute(
-                  builder: (context) => const ProfileScreen(),
-                ),
-              );
+              Navigator.pushNamed(context, AppRoutes.profile, arguments: user);
             },
+          ),
+          IconButton(
+            icon: const Icon(Icons.logout),
+            tooltip: 'Logout',
+            onPressed: () => logoutAndReturnToLogin(context),
           ),
         ],
       ),
@@ -72,12 +76,7 @@ class HomeScreen extends StatelessWidget {
             CustomButton(
               text: 'View My Profile',
               onPressed: () {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (context) => const ProfileScreen(),
-                  ),
-                );
+                Navigator.pushNamed(context, AppRoutes.profile, arguments: user);
               },
             ),
           ],
@@ -86,3 +85,4 @@ class HomeScreen extends StatelessWidget {
     );
   }
 }
+

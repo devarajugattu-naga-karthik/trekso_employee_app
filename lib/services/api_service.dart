@@ -7,10 +7,29 @@ import '../config/api_config.dart';
 
 /// Error thrown by [ApiService] for network, timeout and HTTP failures.
 class ApiException implements Exception {
-  const ApiException(this.message, {this.statusCode});
+  const ApiException(this.message, {this.statusCode, this.fieldErrors});
 
   final String message;
   final int? statusCode;
+
+  /// Field-level validation errors returned by Laravel for HTTP 422.
+  final Map<String, dynamic>? fieldErrors;
+
+  /// A user-friendly message that prefers the first validation error, if any.
+  String get detailedMessage {
+    final errors = fieldErrors;
+    if (errors != null) {
+      for (final value in errors.values) {
+        if (value is List && value.isNotEmpty) {
+          return value.first.toString();
+        }
+        if (value != null && value.toString().trim().isNotEmpty) {
+          return value.toString();
+        }
+      }
+    }
+    return message;
+  }
 
   @override
   String toString() => message;
@@ -106,14 +125,23 @@ class ApiService {
     }
 
     final String message;
+    Map<String, dynamic>? fieldErrors;
     if (decoded is Map<String, dynamic>) {
       message = (decoded['message'] ?? decoded['error'] ?? 'Request failed')
           .toString();
+      final rawErrors = decoded['errors'];
+      if (rawErrors is Map<String, dynamic>) {
+        fieldErrors = rawErrors;
+      }
     } else {
       message = 'Request failed (HTTP ${response.statusCode})';
     }
 
-    throw ApiException(message, statusCode: response.statusCode);
+    throw ApiException(
+      message,
+      statusCode: response.statusCode,
+      fieldErrors: fieldErrors,
+    );
   }
 
   dynamic _tryDecode(String body) {

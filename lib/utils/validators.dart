@@ -41,6 +41,37 @@ class Validators {
     return null;
   }
 
+  /// Validates an employee phone number: required, max 15 characters and
+  /// only digits, spaces and common separators (+, -, parentheses).
+  static String? validatePhone(String? value) {
+    if (value == null || value.trim().isEmpty) {
+      return 'Phone number is required';
+    }
+
+    final phone = value.trim();
+    if (phone.length > 15) {
+      return 'Phone number must not exceed 15 characters';
+    }
+
+    if (!RegExp(r'^[0-9+\-\s()]+$').hasMatch(phone)) {
+      return 'Enter a valid phone number';
+    }
+
+    return null;
+  }
+
+  /// Validates an optional text field against a maximum length.
+  static String? validateMaxLength(
+    String? value,
+    int maxLength, {
+    String fieldName = 'This field',
+  }) {
+    if (value != null && value.trim().length > maxLength) {
+      return '$fieldName must not exceed $maxLength characters';
+    }
+    return null;
+  }
+
   /// Validates a password (minimum 8 characters).
   static String? validatePassword(String? value) {
     if (value == null || value.isEmpty) {

@@ -31,6 +31,7 @@ class ApiConfig {
   static const String login = '$baseUrl/login';
   static const String logout = '$baseUrl/logout';
   static const String profile = '$baseUrl/profile';
+  static const String employeeProfile = '$baseUrl/employee/profile';
   static const String employeeDashboard = '$baseUrl/employee/dashboard';
   static const String driverDashboard = '$baseUrl/driver/dashboard';
   static const String adminDashboard = '$baseUrl/admin/dashboard';

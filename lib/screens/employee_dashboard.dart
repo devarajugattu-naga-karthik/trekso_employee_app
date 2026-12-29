@@ -23,7 +23,7 @@ class EmployeeDashboard extends StatelessWidget {
             icon: const Icon(Icons.person),
             tooltip: 'Profile',
             onPressed: () {
-              Navigator.pushNamed(context, AppRoutes.profile, arguments: user);
+              Navigator.pushNamed(context, AppRoutes.employeeProfile);
             },
           ),
           IconButton(

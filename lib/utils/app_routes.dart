@@ -5,6 +5,7 @@ import '../screens/admin_dashboard.dart';
 import '../screens/authenticated_route.dart';
 import '../screens/driver_dashboard.dart';
 import '../screens/employee_dashboard.dart';
+import '../screens/employee/employee_profile_screen.dart';
 import '../screens/login_screen.dart';
 import '../screens/profile_screen.dart';
 import '../screens/register_screen.dart';
@@ -16,6 +17,7 @@ class AppRoutes {
   static const String login = '/login';
   static const String register = '/register';
   static const String profile = '/profile';
+  static const String employeeProfile = '/employee/profile';
   static const String employeeDashboard = '/employee-dashboard';
   static const String driverDashboard = '/driver-dashboard';
   static const String adminDashboard = '/admin-dashboard';
@@ -38,6 +40,11 @@ class AppRoutes {
               builder: (context, user) => EmployeeDashboard(user: user),
             ),
 
+        employeeProfile: (_) => const AuthenticatedRoute(
+              requiredRole: UserRole.employee,
+              builder: _buildEmployeeProfile,
+            ),
+
         driverDashboard: (_) => AuthenticatedRoute(
               requiredRole: UserRole.driver,
               builder: (context, user) => DriverDashboard(user: user),
@@ -48,6 +55,10 @@ class AppRoutes {
               builder: (context, user) => AdminDashboard(user: user),
             ),
       };
+
+  static Widget _buildEmployeeProfile(BuildContext context, User user) {
+    return const EmployeeProfileScreen();
+  }
 
   static String dashboardForRole(UserRole role) {
     switch (role) {

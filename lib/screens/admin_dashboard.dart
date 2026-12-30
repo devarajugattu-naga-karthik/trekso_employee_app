@@ -7,6 +7,9 @@ import '../utils/logout_helper.dart';
 import '../widgets/custom_button.dart';
 import '../widgets/info_card.dart';
 import '../widgets/section_heading.dart';
+import 'admin/bus_list_screen.dart';
+import 'admin/driver_assignment_screen.dart';
+import 'admin/driver_list_screen.dart';
 
 class AdminDashboard extends StatelessWidget {
   const AdminDashboard({super.key, this.user});
@@ -69,6 +72,66 @@ class AdminDashboard extends StatelessWidget {
               title: 'Pending Requests',
               value: '02',
               icon: Icons.pending_actions,
+            ),
+
+            const SizedBox(height: 20),
+
+            const SectionHeading(
+              title: 'Management',
+              subtitle: 'Register and manage buses and drivers',
+            ),
+
+            const SizedBox(height: 8),
+
+            Card(
+              child: ListTile(
+                leading: const Icon(Icons.directions_bus),
+                title: const Text('Bus Management'),
+                subtitle: const Text('Add, edit, deactivate or remove buses'),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (_) => const BusListScreen(),
+                    ),
+                  );
+                },
+              ),
+            ),
+
+            Card(
+              child: ListTile(
+                leading: const Icon(Icons.badge_outlined),
+                title: const Text('Driver Management'),
+                subtitle: const Text('View drivers and current assignments'),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (_) => const DriverListScreen(),
+                    ),
+                  );
+                },
+              ),
+            ),
+
+            Card(
+              child: ListTile(
+                leading: const Icon(Icons.assignment_ind_outlined),
+                title: const Text('Driver Assignment'),
+                subtitle: const Text('Assign an available driver to a bus'),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (_) => const DriverAssignmentScreen(),
+                    ),
+                  );
+                },
+              ),
             ),
 
             const SizedBox(height: 20),

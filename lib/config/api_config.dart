@@ -36,6 +36,15 @@ class ApiConfig {
   static const String driverDashboard = '$baseUrl/driver/dashboard';
   static const String adminDashboard = '$baseUrl/admin/dashboard';
 
+  // Admin management endpoints (auth:sanctum + role:admin)
+  static const String adminBuses = '$baseUrl/admin/buses';
+  static const String adminDrivers = '$baseUrl/admin/drivers';
+
+  static String adminBusById(String id) => '$adminBuses/$id';
+  static String adminDriverById(String id) => '$adminDrivers/$id';
+  static String adminBusAssignDriver(String id) =>
+      '$adminBuses/$id/assign-driver';
+
   // Headers sent with every request
   static const Map<String, String> defaultHeaders = {
     'Accept': 'application/json',

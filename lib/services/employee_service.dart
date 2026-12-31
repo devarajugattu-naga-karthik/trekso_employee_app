@@ -1,5 +1,6 @@
 import '../config/api_config.dart';
 import '../models/employee_profile.dart';
+import '../models/employee_route.dart';
 import 'api_service.dart';
 import 'auth_storage_service.dart';
 
@@ -72,6 +73,21 @@ class EmployeeService {
     }
   }
 
+  /// GET /employee/routes -> active routes with stops in sequence.
+  Future<List<EmployeeRoute>> fetchRoutes() async {
+    await _attachToken();
+
+    try {
+      final response = await _api.get(ApiConfig.employeeRoutes);
+      return _parseRoutes(response);
+    } on ApiException catch (error) {
+      if (error.statusCode == 401) {
+        await _storage.clearToken();
+      }
+      rethrow;
+    }
+  }
+
   Future<void> _attachToken() async {
     final token = await _storage.getToken();
     if (!AuthStorageService.isValidToken(token)) {
@@ -97,6 +113,31 @@ class EmployeeService {
     try {
       return EmployeeProfile.fromJson(data);
     } on FormatException {
+      throw const ApiException('Unexpected response from the server.');
+    }
+  }
+
+  List<EmployeeRoute> _parseRoutes(dynamic response) {
+    if (response is! Map<String, dynamic>) {
+      throw const ApiException('Unexpected response from the server.');
+    }
+
+    final data = response['data'];
+    if (data is! List) {
+      throw const ApiException('Unexpected response from the server.');
+    }
+
+    try {
+      return data
+          .map(
+            (item) => EmployeeRoute.fromJson(
+              Map<String, dynamic>.from(item as Map),
+            ),
+          )
+          .toList();
+    } on FormatException {
+      throw const ApiException('Unexpected response from the server.');
+    } catch (_) {
       throw const ApiException('Unexpected response from the server.');
     }
   }

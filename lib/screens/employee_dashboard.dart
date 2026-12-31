@@ -7,6 +7,7 @@ import '../utils/logout_helper.dart';
 import '../widgets/custom_button.dart';
 import '../widgets/info_card.dart';
 import '../widgets/section_heading.dart';
+import 'employee/employee_routes_screen.dart';
 
 class EmployeeDashboard extends StatelessWidget {
   const EmployeeDashboard({super.key, this.user});
@@ -72,6 +73,25 @@ class EmployeeDashboard extends StatelessWidget {
             ),
 
             const SizedBox(height: 20),
+
+            Card(
+              child: ListTile(
+                leading: const Icon(Icons.route),
+                title: const Text('Available Routes'),
+                subtitle: const Text('View active routes and their stops'),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (_) => const EmployeeRoutesScreen(),
+                    ),
+                  );
+                },
+              ),
+            ),
+
+            const SizedBox(height: 12),
 
             CustomButton(
               text: 'View My Profile',

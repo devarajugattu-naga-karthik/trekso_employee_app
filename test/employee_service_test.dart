@@ -298,10 +298,129 @@ void main() {
     expect(storage.token, isNull);
   });
 
+  test('fetchRoutes calls GET /employee/routes and parses ordered stops',
+      () async {
+    final storage = _FakeStorage()..token = 'emp-token';
+    late http.Request captured;
+
+    final service = EmployeeService(
+      apiService: ApiService(client: MockClient((request) async {
+        captured = request;
+        return _jsonResponse(_envelope([
+          {
+            'id': 1,
+            'route_name': 'Vijayawada to College',
+            'route_code': 'VJA001',
+            'start_location': 'Vijayawada',
+            'starting_point': 'Vijayawada',
+            'end_location': 'College',
+            'destination': 'College',
+            'status': 'active',
+            'stops': [
+              {
+                'stop_name': 'Vijayawada Bus Stand',
+                'stop_order': 1,
+                'is_pickup_point': true,
+                'is_drop_point': true,
+              },
+              {
+                'stop_name': 'Benz Circle',
+                'stop_order': 2,
+                'is_pickup_point': true,
+                'is_drop_point': false,
+              },
+            ],
+          },
+        ]));
+      })),
+      authStorage: storage,
+    );
+
+    final routes = await service.fetchRoutes();
+
+    expect(captured.method, 'GET');
+    expect(
+      captured.url.toString(),
+      'http://10.0.2.2:8000/api/v1/employee/routes',
+    );
+    expect(
+      captured.headers['Authorization'] ?? captured.headers['authorization'],
+      'Bearer emp-token',
+    );
+    expect(routes, hasLength(1));
+    final route = routes.single;
+    expect(route.id, '1');
+    expect(route.routeName, 'Vijayawada to College');
+    expect(route.routeCode, 'VJA001');
+    expect(route.startLocation, 'Vijayawada');
+    expect(route.endLocation, 'College');
+    expect(route.isActive, isTrue);
+    expect(route.stops, hasLength(2));
+    expect(route.stops[0].stopName, 'Vijayawada Bus Stand');
+    expect(route.stops[0].stopOrder, 1);
+    expect(route.stops[0].isPickupPoint, isTrue);
+    expect(route.stops[0].isDropPoint, isTrue);
+    expect(route.stops[1].stopName, 'Benz Circle');
+    expect(route.stops[1].stopOrder, 2);
+    expect(route.stops[1].isPickupPoint, isTrue);
+    expect(route.stops[1].isDropPoint, isFalse);
+  });
+
+  test('fetchRoutes clears token and throws 401 when unauthorized', () async {
+    final storage = _FakeStorage()..token = 'expired-token';
+    final service = EmployeeService(
+      apiService: ApiService(client: MockClient((_) async {
+        return _jsonResponse({
+          'success': false,
+          'message': 'Unauthenticated.',
+          'errors': null,
+          'data': null,
+        }, 401);
+      })),
+      authStorage: storage,
+    );
+
+    await expectLater(
+      service.fetchRoutes,
+      throwsA(
+        isA<ApiException>().having((e) => e.statusCode, 'statusCode', 401),
+      ),
+    );
+
+    expect(storage.token, isNull);
+  });
+
+  test('fetchRoutes rejects malformed route list safely', () async {
+    final storage = _FakeStorage()..token = 'emp-token';
+    final service = EmployeeService(
+      apiService: ApiService(client: MockClient((_) async {
+        return _jsonResponse(_envelope({
+          'unexpected': 'object',
+        }));
+      })),
+      authStorage: storage,
+    );
+
+    await expectLater(
+      service.fetchRoutes,
+      throwsA(
+        isA<ApiException>().having(
+          (e) => e.message,
+          'message',
+          'Unexpected response from the server.',
+        ),
+      ),
+    );
+  });
+
   test('ApiConfig exposes the employee profile endpoint', () {
     expect(
       ApiConfig.employeeProfile,
       '${ApiConfig.baseUrl}/employee/profile',
+    );
+    expect(
+      ApiConfig.employeeRoutes,
+      '${ApiConfig.baseUrl}/employee/routes',
     );
   });
 }

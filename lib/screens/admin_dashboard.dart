@@ -10,6 +10,7 @@ import '../widgets/section_heading.dart';
 import 'admin/bus_list_screen.dart';
 import 'admin/driver_assignment_screen.dart';
 import 'admin/driver_list_screen.dart';
+import 'admin/route_list_screen.dart';
 
 class AdminDashboard extends StatelessWidget {
   const AdminDashboard({super.key, this.user});
@@ -78,10 +79,27 @@ class AdminDashboard extends StatelessWidget {
 
             const SectionHeading(
               title: 'Management',
-              subtitle: 'Register and manage buses and drivers',
+              subtitle: 'Register and manage buses, drivers and routes',
             ),
 
             const SizedBox(height: 8),
+
+            Card(
+              child: ListTile(
+                leading: const Icon(Icons.route),
+                title: const Text('Route Management'),
+                subtitle: const Text('Add, edit, activate routes and manage stops'),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (_) => const RouteListScreen(),
+                    ),
+                  );
+                },
+              ),
+            ),
 
             Card(
               child: ListTile(

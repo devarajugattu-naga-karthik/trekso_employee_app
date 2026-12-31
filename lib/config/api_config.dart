@@ -32,6 +32,7 @@ class ApiConfig {
   static const String logout = '$baseUrl/logout';
   static const String profile = '$baseUrl/profile';
   static const String employeeProfile = '$baseUrl/employee/profile';
+  static const String employeeRoutes = '$baseUrl/employee/routes';
   static const String employeeDashboard = '$baseUrl/employee/dashboard';
   static const String driverDashboard = '$baseUrl/driver/dashboard';
   static const String adminDashboard = '$baseUrl/admin/dashboard';
@@ -39,11 +40,17 @@ class ApiConfig {
   // Admin management endpoints (auth:sanctum + role:admin)
   static const String adminBuses = '$baseUrl/admin/buses';
   static const String adminDrivers = '$baseUrl/admin/drivers';
+  static const String adminRoutes = '$baseUrl/admin/routes';
 
   static String adminBusById(String id) => '$adminBuses/$id';
   static String adminDriverById(String id) => '$adminDrivers/$id';
   static String adminBusAssignDriver(String id) =>
       '$adminBuses/$id/assign-driver';
+  static String adminRouteById(String id) => '$adminRoutes/$id';
+  static String adminRouteStatus(String id) => '$adminRoutes/$id/status';
+  static String adminRouteStops(String id) => '$adminRoutes/$id/stops';
+  static String adminRouteStop(String routeId, String stopId) =>
+      '$adminRoutes/$routeId/stops/$stopId';
 
   // Headers sent with every request
   static const Map<String, String> defaultHeaders = {

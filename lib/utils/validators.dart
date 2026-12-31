@@ -229,5 +229,114 @@ class Validators {
     }
     return null;
   }
+
+  /// Validates a route name: required, max 100 characters.
+  static String? validateRouteName(String? value) {
+    if (value == null || value.trim().isEmpty) {
+      return 'Route name is required';
+    }
+    if (value.trim().length > 100) {
+      return 'Route name must not exceed 100 characters';
+    }
+    return null;
+  }
+
+  /// Validates a route code: required, max 50 characters.
+  static String? validateRouteCode(String? value) {
+    if (value == null || value.trim().isEmpty) {
+      return 'Route code is required';
+    }
+    if (value.trim().length > 50) {
+      return 'Route code must not exceed 50 characters';
+    }
+    return null;
+  }
+
+  /// Validates a route starting point: required, max 150 characters.
+  static String? validateRouteStartLocation(String? value) {
+    if (value == null || value.trim().isEmpty) {
+      return 'Starting point is required';
+    }
+    if (value.trim().length > 150) {
+      return 'Starting point must not exceed 150 characters';
+    }
+    return null;
+  }
+
+  /// Validates a route destination: required, max 150 characters and must
+  /// differ from [startLocation].
+  static String? validateRouteDestination(
+    String? value, {
+    String startLocation = '',
+  }) {
+    if (value == null || value.trim().isEmpty) {
+      return 'Destination is required';
+    }
+    if (value.trim().length > 150) {
+      return 'Destination must not exceed 150 characters';
+    }
+    if (startLocation.trim().isNotEmpty &&
+        value.trim().toLowerCase() == startLocation.trim().toLowerCase()) {
+      return 'Destination must be different from the starting point';
+    }
+    return null;
+  }
+
+  /// Validates an optional route description: max 1000 characters.
+  static String? validateRouteDescription(String? value) {
+    if (value != null && value.trim().length > 1000) {
+      return 'Description must not exceed 1000 characters';
+    }
+    return null;
+  }
+
+  /// Validates an optional estimated duration in minutes (1 - 1440).
+  static String? validateRouteEstimatedDuration(String? value) {
+    if (value == null || value.trim().isEmpty) {
+      return null;
+    }
+    final minutes = int.tryParse(value.trim());
+    if (minutes == null) {
+      return 'Enter a valid whole number';
+    }
+    if (minutes < 1 || minutes > 1440) {
+      return 'Duration must be between 1 and 1440 minutes';
+    }
+    return null;
+  }
+
+  /// Validates a stop name: required, max 150 characters.
+  static String? validateStopName(String? value) {
+    if (value == null || value.trim().isEmpty) {
+      return 'Stop name is required';
+    }
+    if (value.trim().length > 150) {
+      return 'Stop name must not exceed 150 characters';
+    }
+    return null;
+  }
+
+  /// Validates an optional stop address/location: max 255 characters.
+  static String? validateStopAddress(String? value) {
+    if (value != null && value.trim().length > 255) {
+      return 'Address must not exceed 255 characters';
+    }
+    return null;
+  }
+
+  /// Validates a stop sequence/order: required positive whole number.
+  static String? validateStopOrder(String? value) {
+    if (value == null || value.trim().isEmpty) {
+      return 'Stop order is required';
+    }
+    final order = int.tryParse(value.trim());
+    if (order == null) {
+      return 'Enter a valid whole number';
+    }
+    if (order < 1) {
+      return 'Stop order must be a positive number';
+    }
+    return null;
+  }
 }
 

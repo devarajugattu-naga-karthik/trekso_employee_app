@@ -1,8 +1,8 @@
+﻿import 'package:material_ui/material_ui.dart';
 
-import 'package:material_ui/material_ui.dart';
-
-import 'core/app_theme.dart';
-import 'screens/login_screen.dart';
+import 'config/app_theme.dart';
+import 'screens/auth_gate.dart';
+import 'utils/app_routes.dart';
 
 void main() {
   runApp(const TreksoEmployeeApp());
@@ -17,7 +17,8 @@ class TreksoEmployeeApp extends StatelessWidget {
       title: 'Trekso Employee',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.lightTheme,
-      home: const LoginScreen(),
+      home: const AuthGate(),
+      routes: AppRoutes.routes,
     );
   }
 }

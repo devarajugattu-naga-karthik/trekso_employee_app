@@ -1,13 +1,18 @@
+﻿import 'package:material_ui/material_ui.dart';
 
-import 'package:material_ui/material_ui.dart';
+import '../models/user_model.dart';
 
+import '../utils/app_routes.dart';
+import '../utils/logout_helper.dart';
 import '../widgets/custom_button.dart';
 import '../widgets/info_card.dart';
 import '../widgets/section_heading.dart';
-import 'profile_screen.dart';
+import 'employee/employee_routes_screen.dart';
 
-class HomeScreen extends StatelessWidget {
-  const HomeScreen({super.key});
+class EmployeeDashboard extends StatelessWidget {
+  const EmployeeDashboard({super.key, this.user});
+
+  final User? user;
 
   @override
   Widget build(BuildContext context) {
@@ -19,13 +24,13 @@ class HomeScreen extends StatelessWidget {
             icon: const Icon(Icons.person),
             tooltip: 'Profile',
             onPressed: () {
-              Navigator.push(
-                context,
-                MaterialPageRoute(
-                  builder: (context) => const ProfileScreen(),
-                ),
-              );
+              Navigator.pushNamed(context, AppRoutes.employeeProfile);
             },
+          ),
+          IconButton(
+            icon: const Icon(Icons.logout),
+            tooltip: 'Logout',
+            onPressed: () => logoutAndReturnToLogin(context),
           ),
         ],
       ),
@@ -69,15 +74,29 @@ class HomeScreen extends StatelessWidget {
 
             const SizedBox(height: 20),
 
+            Card(
+              child: ListTile(
+                leading: const Icon(Icons.route),
+                title: const Text('Available Routes'),
+                subtitle: const Text('View active routes and their stops'),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (_) => const EmployeeRoutesScreen(),
+                    ),
+                  );
+                },
+              ),
+            ),
+
+            const SizedBox(height: 12),
+
             CustomButton(
               text: 'View My Profile',
               onPressed: () {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (context) => const ProfileScreen(),
-                  ),
-                );
+                Navigator.pushNamed(context, AppRoutes.profile, arguments: user);
               },
             ),
           ],
@@ -86,3 +105,4 @@ class HomeScreen extends StatelessWidget {
     );
   }
 }
+
